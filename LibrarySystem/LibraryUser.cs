@@ -22,7 +22,35 @@ namespace LibrarySystem
                 DisplayBorrowedBooks();
             }
         }
+        public void ReturnBook()
+        {
+            if (UserBorrowedBooks.Count == 0)
+            {
+                Console.WriteLine("You not borrowed any books yet!");
+                return;
+            }
 
+            DisplayBorrowedBooks();
+            Console.WriteLine("Please enter the ID of the book you want to return");
+
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("Invalid ID ! ");
+                return;
+            }
+
+            Book book = UserBorrowedBooks.FirstOrDefault(b => b.Id == id);
+            if (book == null)
+            {
+                Console.WriteLine("You did not borrow a book with this ID.");
+                return;
+            }
+
+            if (lib.ReturnBook(book))
+            {
+                UserBorrowedBooks.Remove(book);
+            }
+        }
         public void DisplayBorrowedBooks()
         {
             if(UserBorrowedBooks.Count>0)

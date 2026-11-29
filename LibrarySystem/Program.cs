@@ -13,8 +13,12 @@
             {
                 Console.WriteLine("You are : \n1- librarian \n2- regular user");
 
-                
-                int.TryParse(Console.ReadLine(), out int userType);
+
+                if (!int.TryParse(Console.ReadLine(), out int userType) || (userType != 1 && userType != 2))
+                {
+                    Console.WriteLine("Invalid choice\n");
+                    continue;
+                }
                 int operation = 0;
                
                 while (true)
@@ -54,19 +58,20 @@
                         Console.WriteLine("1. Display Books");
                         Console.WriteLine("2. Borrowe Book");
                         Console.WriteLine("3. DisplayBorrowedBooks");
-                        Console.WriteLine("4. Back");
-                        Console.WriteLine("5. Exit\n");
+                        Console.WriteLine("4. Return Book");
+                        Console.WriteLine("5. Back");
+                        Console.WriteLine("6. Exit\n");
                         int.TryParse(Console.ReadLine(), out operation);
-
 
                         if (operation == 1) user.Display();
                         else if (operation == 2) user.BorrowBook();
                         else if (operation == 3) user.DisplayBorrowedBooks();
-                        else if (operation == 4) break;
-                        else if (operation == 5) return;
+                        else if (operation == 4) user.ReturnBook();
+                        else if (operation == 5) break;
+                        else if (operation == 6) return;
                         else Console.WriteLine("Invalid operation.");
-                              
-                        
+
+
                     }
 
                     else

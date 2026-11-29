@@ -94,6 +94,11 @@ namespace LibrarySystem
 
 
             var availableBooks = Books.Where(b => !b.IsBorrowed).ToList();
+            if (availableBooks.Count == 0)
+            {
+                Console.WriteLine("All books are currently borrowed.");
+                return;
+            }
 
             foreach (var book in availableBooks)
             {
@@ -138,7 +143,18 @@ namespace LibrarySystem
 
             
         }
+        public bool ReturnBook(Book book)
+        {
+            if (book == null || !BorrowedBooks.Remove(book))
+            {
+                Console.WriteLine("This book was not borrowed from the Library.");
+                return false;
+            }
 
+            book.IsBorrowed = false;
+            Console.WriteLine("The book returned successfully ");
+            return true;
+        }
 
         public Book Search(int id) {
 

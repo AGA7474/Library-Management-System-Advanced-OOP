@@ -85,15 +85,13 @@ namespace LibrarySystem
         public  void Display()
         {
 
-            if (!Books.Any())
+            var availableBooks = Books.Where(b => !b.IsBorrowed).ToList();
+
+            if (availableBooks.Count == 0)
             {
-                Console.WriteLine("Library is empty.");
+                Console.WriteLine(Books.Any() ? "All books are currently borrowed." : "Library is empty.");
                 return;
             }
-          
-
-
-            var availableBooks = Books.Where(b => !b.IsBorrowed).ToList();
 
             foreach (var book in availableBooks)
             {

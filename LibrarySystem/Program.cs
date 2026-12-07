@@ -13,8 +13,11 @@
             {
                 Console.WriteLine("You are : \n1- librarian \n2- regular user");
 
-                
-                int.TryParse(Console.ReadLine(), out int userType);
+                if (!int.TryParse(Console.ReadLine(), out int userType) || (userType != 1 && userType != 2))
+                {
+                    Console.WriteLine("Invalid choice\n");
+                    continue;
+                }
                 int operation = 0;
                
                 while (true)
@@ -83,4 +86,4 @@
 
         }
     }
-}
+ }

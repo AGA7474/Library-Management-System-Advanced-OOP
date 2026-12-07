@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,7 +15,13 @@ namespace LibrarySystem
 
         public double Price { get; set; }
         public  int Year { get; set; }
-        public bool IsBorrowed { get; set; }
+
+        // Asked of the library, which keeps the only record of what is on loan.
+        public bool IsBorrowed
+        {
+            get { return Library.GetObject().IsOnLoan(this); }
+        }
+
         public Book()
         {
             Id = ++StaticID;
